@@ -23,6 +23,15 @@
     reveals.forEach(function (el) { el.classList.add("in-view"); });
   }
 
+  /* 1b. A link to an FAQ question (e.g. /faq/#membership) opens that answer */
+  var openLinkedDetails = function () {
+    var id = location.hash.slice(1);
+    var el = id && doc.getElementById(id);
+    if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView(); }
+  };
+  openLinkedDetails();
+  window.addEventListener("hashchange", openLinkedDetails);
+
   /* 2. Sticky-header scrolled state */
   var header = doc.querySelector(".site-header");
   if (header) {
